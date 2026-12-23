@@ -94,6 +94,17 @@ frontend work `cd web && npm run dev` proxies them to uvicorn on :8000.
 | `CAFE_SECRET_KEY` | *(generated)* | unset means every login ends when the process does |
 | `CAFE_FORECAST` | `params/forecast.yaml` | what the planner quotes from |
 
+`waitapi/` is an optional Go service with one endpoint, `GET /wait`, that returns
+the queue depth and wait estimate from a running app without the rest of the
+menu:
+
+```bash
+cd waitapi && go run .                    # Go 1.22+, with the app on :8000
+curl -s localhost:8080/wait
+```
+
+`CAFE_API_URL` points it at another app and `WAIT_ADDR` changes where it listens.
+
 **Requirements:** Python 3.13, Node 22. No GPU, no external services, no API keys.
 
 ---
@@ -311,7 +322,7 @@ CAFE_PARAMS="params/base.yaml:params/experiments/slots_check.yaml" \
 ```
 
 - **386 tests** across the core, the app, the simulator, calibration, auth and
-  the deploy scripts. CI runs pytest, builds the three views, builds the image,
+  the deploy scripts. CI runs pytest and the Go tests, builds the three views and the image,
   and runs the drift and concurrency checks before it will deploy.
 - **The deploy assertions read values, not strings.** They used to match
   substrings of `fly.toml`, which tied them to whichever quote style the `fly`

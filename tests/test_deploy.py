@@ -104,7 +104,7 @@ def test_litestream_replicates_the_order_log(deploy):
 
 def test_ci_gates_the_deploy_on_green(request):
     workflow = (request.config.rootpath / ".github" / "workflows" / "ci.yml").read_text()
-    assert "needs: [test, web, image, drift]" in workflow
+    assert "needs: [test, web, waitapi, image, drift]" in workflow
     assert "pytest -q" in workflow
 
     # the two checks that only mean anything against a running app
