@@ -104,6 +104,7 @@ curl -s localhost:8080/wait
 ```
 
 `CAFE_API_URL` points it at another app and `WAIT_ADDR` changes where it listens.
+It deploys as its own Fly app, by hand: `fly deploy waitapi --ha=false`.
 
 **Requirements:** Python 3.13, Node 22. No GPU, no external services, no API keys.
 
